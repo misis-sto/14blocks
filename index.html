@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14 Блоков Поддержки | НИТУ МИСИС</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e17 0%, #1a2332 100%);
+            color: #fff;
+            padding: 30px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 35px;
+            background: rgba(0,217,255,0.1);
+            border-radius: 20px;
+            border: 2px solid rgba(0,217,255,0.3);
+        }
+        .header h1 {
+            font-size: 2.3em;
+            background: linear-gradient(90deg, #00d9ff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .header p {
+            color: #94a3b8;
+            font-size: 1.1em;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: rgba(251,191,36,0.15);
+            border-radius: 30px;
+            border: 2px solid #fbbf24;
+            font-size: 1em;
+            color: #fbbf24;
+            font-weight: 600;
+        }
+        .student-center {
+            text-align: center;
+            margin: 30px 0 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(0,217,255,0.1), rgba(124,58,237,0.1));
+            border-radius: 16px;
+            border: 2px solid rgba(0,217,255,0.3);
+        }
+        .student-center-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .student-center h3 {
+            color: #00d9ff;
+            margin-bottom: 10px;
+            font-size: 1.7em;
+        }
+        .student-center p {
+            color: #94a3b8;
+            font-size: 1.05em;
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+        .block {
+            background: rgba(255,255,255,0.04);
+            border-radius: 14px;
+            padding: 22px;
+            border-top: 5px solid;
+            transition: all 0.35s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        .block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+            background: rgba(255,255,255,0.07);
+        }
+        .block:nth-child(1) { border-color: #fbbf24; }
+        .block:nth-child(2) { border-color: #a78bfa; }
+        .block:nth-child(3) { border-color: #4ade80; }
+        .block:nth-child(4) { border-color: #f87171; }
+        .block:nth-child(5) { border-color: #00d9ff; }
+        .block:nth-child(6) { border-color: #fb923c; }
+        .block:nth-child(7) { border-color: #fbbf24; }
+        .block:nth-child(8) { border-color: #a78bfa; }
+        .block:nth-child(9) { border-color: #4ade80; }
+        .block:nth-child(10) { border-color: #f87171; }
+        .block:nth-child(11) { border-color: #00d9ff; }
+        .block:nth-child(12) { border-color: #fb923c; }
+        .block:nth-child(13) { border-color: #fbbf24; }
+        .block:nth-child(14) { border-color: #a78bfa; }
+        .block-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+        .block-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1em;
+            background: linear-gradient(135deg, #00d9ff, #7c3aed);
+            flex-shrink: 0;
+        }
+        .block-title {
+            font-size: 1.15em;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .services-list {
+            list-style: none;
+        }
+        .service-item {
+            padding: 6px 10px;
+            margin: 4px 0;
+            background: rgba(255,255,255,0.05);
+            border-radius: 6px;
+            font-size: 0.85em;
+            color: #cbd5e1;
+            transition: all 0.25s;
+            border-left: 2px solid transparent;
+            cursor: pointer;
+        }
+        .service-item:hover {
+            background: rgba(0,217,255,0.15);
+            color: #fff;
+            border-left-color: #00d9ff;
+            transform: translateX(3px);
+        }
+        .service-item.special {
+            background: rgba(251,191,36,0.12);
+            border-left-color: #fbbf24;
+            color: #fbbf24;
+            font-weight: 600;
+        }
+        .service-item.green {
+            background: rgba(74,222,128,0.12);
+            border-left-color: #4ade80;
+            color: #4ade80;
+        }
+        .service-item.purple {
+            background: rgba(167,139,250,0.12);
+            border-left-color: #a78bfa;
+            color: #a78bfa;
+        }
+        .service-item.blue {
+            background: rgba(0,217,255,0.12);
+            border-left-color: #00d9ff;
+            color: #00d9ff;
+        }
+        .block-count {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8em;
+            color: #94a3b8;
+            text-align: right;
+        }
+        .metrics-bar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        .metric {
+            text-align: center;
+            padding: 18px;
+        }
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #4ade80;
+            margin-bottom: 8px;
+        }
+        .metric-label {
+            color: #94a3b8;
+            font-size: 0.95em;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+            color: #cbd5e1;
+        }
+        .legend-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+        .tooltip {
+            position: fixed;
+            background: rgba(0,0,0,0.95);
+            border: 2px solid #00d9ff;
+            border-radius: 12px;
+            padding: 18px;
+            max-width: 400px;
+            display: none;
+            z-index: 1000;
+            font-size: 0.95em;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .tooltip h4 {
+            color: #00d9ff;
+            margin-bottom: 10px;
+            font-size: 1.15em;
+        }
+        .tooltip p {
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        .footer h3 {
+            color: #00d9ff;
+            font-size: 1.5em;
+            margin-bottom: 12px;
+        }
+        .footer p {
+            color: #94a3b8;
+            font-size: 1em;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .category-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        .cat-admission { background: rgba(251,191,36,0.2); color: #fbbf24; }
+        .cat-academic { background: rgba(167,139,250,0.2); color: #a78bfa; }
+        .cat-development { background: rgba(74,222,128,0.2); color: #4ade80; }
+        .cat-support { background: rgba(248,113,113,0.2); color: #f87171; }
+        .cat-digital { background: rgba(0,217,255,0.2); color: #00d9ff; }
+        .cat-career { background: rgba(251,146,60,0.2); color: #fb923c; }
+        @media (max-width: 1400px) {
+            .blocks-grid { grid-template-columns: repeat(3, 1fr); }
+            .metrics-bar { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 900px) {
+            .blocks-grid { grid-template-columns: repeat(2, 1fr); }
+            .metrics-bar { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .blocks-grid { grid-template-columns: 1fr; }
+            .metrics-bar { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗺️ 14 Блоков Поддержки Студента МИСИС</h1>
+            <p>Полная экосистема поддержки от абитуриента до выпускника в рамках программы «Приоритет-2030»</p>
+            <div class="header-badge">🎓 14 направлений | 90+ сервисов | Единая экосистема</div>
+        </div>
+
+        <div class="student-center">
+            <div class="student-center-icon">🎓</div>
+            <h3>СТУДЕНТ В ЦЕНТРЕ ВСЕХ 14 БЛОКОВ</h3>
+            <p>Каждый блок предоставляет уникальные сервисы. Все блоки интегрированы через цифровой кабинет «Мой МИСИС» и Студенческий офис. Поддержка доступна на каждом этапе пути.</p>
+        </div>
+
+        <div class="blocks-grid">
+            <!-- Блок 1: Абитуриент -->
+            <div class="block" data-block="1">
+                <div class="block-header">
+                    <div class="block-number">1</div>
+                    <div class="block-title">Абитуриент</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Дни открытых дверей</li>
+                    <li class="service-item">Льготы при поступлении</li>
+                    <li class="service-item purple">Скидки на обучение</li>
+                    <li class="service-item special">Стипендия «Создаем будущее вместе»</li>
+                    <li class="service-item">Отдельная категория обучающихся</li>
+                    <li class="service-item green">Программа «Погружение»</li>
+                    <li class="service-item">Гид первокурсника</li>
+                </ul>
+                <div class="block-count">📋 7 сервисов <span class="category-badge cat-admission">Поступление</span></div>
+            </div>
+
+            <!-- Блок 2: Образование -->
+            <div class="block" data-block="2">
+                <div class="block-header">
+                    <div class="block-number">2</div>
+                    <div class="block-title">Образование</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item">Библиотека</li>
+                    <li class="service-item">Курсы OpenEdu</li>
+                    <li class="service-item purple">Цифровая кафедра</li>
+                    <li class="service-item blue">Цифровые сервисы: ЛК, LMS, сайт, приложение, чат-бот</li>
+                    <li class="service-item special">Образовательные траектории</li>
+                    <li class="service-item">Информационное сопровождение</li>
+                    <li class="service-item green">Интенсив-курсы по ключевым дисциплинам</li>
+                    <li class="service-item">Международный обмен</li>
+                    <li class="service-item">Сетевые программы</li>
+                    <li class="service-item">Расписание занятий</li>
+                    <li class="service-item">Расписание пересдач</li>
+                </ul>
+                <div class="block-count">📋 11 сервисов <span class="category-badge cat-academic">Академика</span></div>
+            </div>
+
+            <!-- Блок 3: Наука -->
+            <div class="block" data-block="3">
+                <div class="block-header">
+                    <div class="block-number">3</div>
+                    <div class="block-title">Наука</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Молодежная наука</li>
+                    <li class="service-item">Научная карьера</li>
+                    <li class="service-item green">НИР</li>
+                    <li class="service-item purple">Гранты</li>
+                    <li class="service-item">Конференции</li>
+                    <li class="service-item">Публикации и патенты</li>
+                    <li class="service-item special">Научные лаборатории</li>
+                </ul>
+                <div class="block-count">📋 7 сервисов <span class="category-badge cat-academic">Исследования</span></div>
+            </div>
+
+            <!-- Блок 4: Развитие -->
+            <div class="block" data-block="4">
+                <div class="block-header">
+                    <div class="block-number">4</div>
+                    <div class="block-title">Развитие</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Творчество</li>
+                    <li class="service-item green">Спорт</li>
+                    <li class="service-item">Добровольчество</li>
+                    <li class="service-item">Общественная деятельность</li>
+                    <li class="service-item purple">Внеучебные мероприятия</li>
+                    <li class="service-item">Летний отдых</li>
+                    <li class="service-item">Кружки</li>
+                </ul>
+                <div class="block-count">📋 7 сервисов <span class="category-badge cat-development">Soft Skills</span></div>
+            </div>
+
+            <!-- Блок 5: Наставничество -->
+            <div class="block" data-block="5">
+                <div class="block-header">
+                    <div class="block-number">5</div>
+                    <div class="block-title">Наставничество</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Тьюторы</li>
+                    <li class="service-item">Наставники</li>
+                    <li class="service-item">Кураторы</li>
+                    <li class="service-item purple">Преподаватели</li>
+                    <li class="service-item green">Сопровождение отдельных категорий</li>
+                </ul>
+                <div class="block-count">📋 5 сервисов <span class="category-badge cat-development">Менторы</span></div>
+            </div>
+
+            <!-- Блок 6: Меры социальной и финансовой поддержки -->
+            <div class="block" data-block="6">
+                <div class="block-header">
+                    <div class="block-number">6</div>
+                    <div class="block-title">Меры социальной и финансовой поддержки</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Государственные стипендии</li>
+                    <li class="service-item purple">Стипендии от Эндаумент-фонда</li>
+                    <li class="service-item">Именные стипендии</li>
+                    <li class="service-item special">Билеты/подарки от ППО</li>
+                    <li class="service-item green">Социальные выплаты</li>
+                    <li class="service-item">Материальная помощь</li>
+                    <li class="service-item">Образовательный кредит</li>
+                    <li class="service-item green">Скидки на обучение</li>
+                    <li class="service-item">Материнский капитал</li>
+                    <li class="service-item purple">Переход на бюджет</li>
+                    <li class="service-item">Скидки на проживание</li>
+                    <li class="service-item">Карта москвича</li>
+                    <li class="service-item">Налоговый вычет</li>
+                    <li class="service-item green">Отсрочка от армии</li>
+                    <li class="service-item special">Пушкинская карта</li>
+                    <li class="service-item">Завтраки от Эндаумент-фонда</li>
+                    <li class="service-item purple">Юридическая помощь от ППО</li>
+                </ul>
+                <div class="block-count">📋 17 сервисов <span class="category-badge cat-support">Финансы</span></div>
+            </div>
+
+            <!-- Блок 7: Цифровые сервисы -->
+            <div class="block" data-block="7">
+                <div class="block-header">
+                    <div class="block-number">7</div>
+                    <div class="block-title">Цифровые сервисы</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Личный кабинет</li>
+                    <li class="service-item">Сайт</li>
+                    <li class="service-item purple">Приложение университета</li>
+                    <li class="service-item green">Госуслуги: билет и зачетка</li>
+                    <li class="service-item">Карта москвича</li>
+                    <li class="service-item">Электронный документооборот</li>
+                    <li class="service-item special">Чат-боты</li>
+                    <li class="service-item">Обратная связь</li>
+                    <li class="service-item purple">Медиасопровождение: планшеты</li>
+                    <li class="service-item blue">*Также на английском языке</li>
+                </ul>
+                <div class="block-count">📋 10 сервисов <span class="category-badge cat-digital">Digital</span></div>
+            </div>
+
+            <!-- Блок 8: Студенческие семьи -->
+            <div class="block" data-block="8">
+                <div class="block-header">
+                    <div class="block-number">8</div>
+                    <div class="block-title">Студенческие семьи</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Поддержка студенческих семей</li>
+                    <li class="service-item green">Льготы и выплаты</li>
+                    <li class="service-item purple">Жилищная поддержка</li>
+                    <li class="service-item">Социальное сопровождение</li>
+                </ul>
+                <div class="block-count">📋 4 сервиса <span class="category-badge cat-support">Семья</span></div>
+            </div>
+
+            <!-- Блок 9: СВО + ветераны боевых действий -->
+            <div class="block" data-block="9">
+                <div class="block-header">
+                    <div class="block-number">9</div>
+                    <div class="block-title">СВО + ветераны боевых действий</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Поддержка участников СВО</li>
+                    <li class="service-item green">Поддержка ветеранов боевых действий</li>
+                    <li class="service-item purple">Льготы и преимущества</li>
+                    <li class="service-item">Индивидуальное сопровождение</li>
+                </ul>
+                <div class="block-count">📋 4 сервиса <span class="category-badge cat-support">Особая категория</span></div>
+            </div>
+
+            <!-- Блок 10: Кампус -->
+            <div class="block" data-block="10">
+                <div class="block-header">
+                    <div class="block-number">10</div>
+                    <div class="block-title">Кампус</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Льготы на проживание</li>
+                    <li class="service-item">Столовые</li>
+                    <li class="service-item green">Зоны отдыха</li>
+                    <li class="service-item">Коворкинг-зоны</li>
+                    <li class="service-item purple">Прачечные</li>
+                    <li class="service-item">Кухни</li>
+                    <li class="service-item">Спортивные площадки</li>
+                    <li class="service-item special">Завтраки от Эндаумент-фонда</li>
+                </ul>
+                <div class="block-count">📋 8 сервисов <span class="category-badge cat-digital">Инфраструктура</span></div>
+            </div>
+
+            <!-- Блок 11: Здоровье и благополучие -->
+            <div class="block" data-block="11">
+                <div class="block-header">
+                    <div class="block-number">11</div>
+                    <div class="block-title">Здоровье и благополучие</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Точка опоры</li>
+                    <li class="service-item green">Спортклубы</li>
+                    <li class="service-item">Медицинский полис для граждан РФ</li>
+                    <li class="service-item purple">ДМС для иностранных граждан</li>
+                    <li class="service-item">Летнее оздоровление</li>
+                    <li class="service-item">Медпункты</li>
+                </ul>
+                <div class="block-count">📋 6 сервисов <span class="category-badge cat-support">Здоровье</span></div>
+            </div>
+
+            <!-- Блок 12: Карьера -->
+            <div class="block" data-block="12">
+                <div class="block-header">
+                    <div class="block-number">12</div>
+                    <div class="block-title">Карьера</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Практики</li>
+                    <li class="service-item green">Стажировки</li>
+                    <li class="service-item">Ярмарка вакансий</li>
+                    <li class="service-item purple">Карьерное сопровождение</li>
+                    <li class="service-item">Клуб выпускников</li>
+                    <li class="service-item special">Целевое обучение</li>
+                </ul>
+                <div class="block-count">📋 6 сервисов <span class="category-badge cat-career">Трудоустройство</span></div>
+            </div>
+
+            <!-- Блок 13: Адаптация иностранных граждан -->
+            <div class="block" data-block="13">
+                <div class="block-header">
+                    <div class="block-number">13</div>
+                    <div class="block-title">Адаптация иностранных граждан</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Визово-миграционное сопровождение</li>
+                    <li class="service-item green">Языковая поддержка</li>
+                    <li class="service-item">Информационно-правовое сопровождение</li>
+                    <li class="service-item purple">Buddy-программа</li>
+                </ul>
+                <div class="block-count">📋 4 сервиса <span class="category-badge cat-admission">Иностранные студенты</span></div>
+            </div>
+
+            <!-- Блок 14: Выпускник -->
+            <div class="block" data-block="14">
+                <div class="block-header">
+                    <div class="block-number">14</div>
+                    <div class="block-title">Выпускник</div>
+                </div>
+                <ul class="services-list">
+                    <li class="service-item special">Трудоустройство</li>
+                    <li class="service-item green">Стажировки</li>
+                    <li class="service-item">Обратная связь</li>
+                    <li class="service-item purple">Эндаумент-фонд</li>
+                    <li class="service-item">Взаимодействие (чат-общение)</li>
+                </ul>
+                <div class="block-count">📋 5 сервисов <span class="category-badge cat-career">Alumni</span></div>
+            </div>
+        </div>
+
+        <div class="metrics-bar">
+            <div class="metric">
+                <div class="metric-value">14</div>
+                <div class="metric-label">Блоков поддержки</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">90+</div>
+                <div class="metric-label">Всего сервисов</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">6</div>
+                <div class="metric-label">Категорий услуг</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">100%</div>
+                <div class="metric-label">Охват пути студента</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">24/7</div>
+                <div class="metric-label">Цифровой доступ</div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#fbbf24"></div>Ключевой сервис</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div>Здоровье/Спорт/Льготы</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div>Цифра/Инновации</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#00d9ff"></div>Английская версия</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div>Финансовая поддержка</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#fb923c"></div>Карьера</div>
+        </div>
+
+        <div class="footer">
+            <h3>🎯 Единая Экосистема Поддержки</h3>
+            <p>
+                Все 14 блоков интегрированы через цифровой кабинет «Мой МИСИС» и Студенческий офис. 
+                Студент получает персонализированный доступ ко всем сервисам. 
+                Система работает проактивно — помощь предлагается до возникновения проблем.
+            </p>
+            <p style="margin-top: 15px; color: #64748b; font-size: 0.9em;">
+                📧 sto@misis.ru | 📞 +7 495 955-00-23 | 🌐 misis.ru
+            </p>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip">
+        <h4 id="tooltip-title"></h4>
+        <p id="tooltip-content"></p>
+    </div>
+
+    <script>
+        const blockData = {
+            1: { title: '1. Абитуриент', content: 'Поддержка на этапе поступления: дни открытых дверей, льготы, стипендия «Создаем будущее вместе», программа «Погружение» для адаптации, гид первокурсника.' },
+            2: { title: '2. Образование', content: 'Академическая поддержка: библиотека, OpenEdu, цифровая кафедра, образовательные траектории, интенсив-курсы, международный обмен, сетевые программы, расписания.' },
+            3: { title: '3. Наука', content: 'Научная деятельность: молодёжная наука, научная карьера, НИР, гранты, конференции, публикации, патенты, доступ к научным лабораториям.' },
+            4: { title: '4. Развитие', content: 'Внеучебная деятельность: творчество, спорт, добровольчество, общественная деятельность, мероприятия, летний отдых, кружки и секции.' },
+            5: { title: '5. Наставничество', content: 'Система наставничества: тьюторы, наставники от партнёров, кураторы групп, преподаватели-менторы, сопровождение отдельных категорий студентов.' },
+            6: { title: '6. Меры социальной и финансовой поддержки', content: 'Максимальная поддержка: гос. стипендии, Эндаумент, именные стипендии, мат. помощь, льготы (Пушкинская карта, отсрочка, налоговый вычет), скидки на обучение и проживание.' },
+            7: { title: '7. Цифровые сервисы', content: 'Технологическая платформа: личный кабинет, сайт, приложение, Госуслуги интеграция, ЭДО, чат-боты, обратная связь, медиасопровождение. Доступно на русском и английском.' },
+            8: { title: '8. Студенческие семьи', content: 'Поддержка студентов с семьями: льготы, выплаты, жилищная поддержка, социальное сопровождение.' },
+            9: { title: '9. СВО + ветераны боевых действий', content: 'Особая поддержка: участники СВО, ветераны боевых действий, индивидуальные льготы и сопровождение.' },
+            10: { title: '10. Кампус', content: 'Инфраструктура: льготы на проживание, столовые, зоны отдыха, коворкинги, прачечные, кухни, спортивные площадки, завтраки от Эндаумент-фонда.' },
+            11: { title: '11. Здоровье и благополучие', content: 'Забота о здоровье: служба «Точка опоры», спортклубы, медполис для РФ, ДМС для иностранцев, летнее оздоровление, медпункты.' },
+            12: { title: '12. Карьера', content: 'Профессиональный рост: практики, стажировки, ярмарки вакансий, карьерное сопровождение, клуб выпускников, целевое обучение.' },
+            13: { title: '13. Адаптация иностранных граждан', content: 'Поддержка иностранцев: визово-миграционное сопровождение, языковая поддержка, информационно-правовое сопровождение, Buddy-программа.' },
+            14: { title: '14. Выпускник', content: 'Пост-вузовское сопровождение: трудоустройство, стажировки, обратная связь с вузом, Эндаумент-фонд, чат-сообщество выпускников.' }
+        };
+
+        document.querySelectorAll('.block').forEach(block => {
+            block.addEventListener('mouseenter', (e) => {
+                const blockNum = e.currentTarget.dataset.block;
+                const data = blockData[blockNum];
+                const tooltip = document.getElementById('tooltip');
+                document.getElementById('tooltip-title').textContent = data.title;
+                document.getElementById('tooltip-content').textContent = data.content;
+                tooltip.style.display = 'block';
+                tooltip.style.left = Math.min(e.pageX + 15, window.innerWidth - 420) + 'px';
+                tooltip.style.top = (e.pageY + 15) + 'px';
+            });
+            block.addEventListener('mouseleave', () => {
+                document.getElementById('tooltip').style.display = 'none';
+            });
+            block.addEventListener('mousemove', (e) => {
+                const tooltip = document.getElementById('tooltip');
+                tooltip.style.left = Math.min(e.pageX + 15, window.innerWidth - 420) + 'px';
+                tooltip.style.top = (e.pageY + 15) + 'px';
+            });
+        });
+
+        document.querySelectorAll('.service-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const tooltip = document.getElementById('tooltip');
+                tooltip.style.display = 'block';
+                tooltip.innerHTML = `<h4>ℹ️ ${item.textContent}</h4><p>Детальная информация доступна в личном кабинете «Мой МИСИС» или в Студенческом офисе.<br><br>📧 sto@misis.ru<br>📞 +7 495 955-00-23<br>🌐 misis.ru</p>`;
+                tooltip.style.left = Math.min(e.pageX + 15, window.innerWidth - 420) + 'px';
+                tooltip.style.top = (e.pageY + 15) + 'px';
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.block') && !e.target.closest('.service-item')) {
+                document.getElementById('tooltip').style.display = 'none';
+            }
+        });
+
+        // Animate metrics on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.metric-value').forEach((metric, index) => {
+                metric.style.opacity = '0';
+                metric.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    metric.style.transition = 'all 0.8s ease';
+                    metric.style.opacity = '1';
+                    metric.style.transform = 'translateY(0)';
+                }, 200 * (index + 1));
+            });
+        });
+    </script>
+</body>
+</html>
